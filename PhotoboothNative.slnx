@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="PhotoboothNative/PhotoboothNative.csproj" Id="68a3b98f-0557-4fa8-8763-bd032eabbe15">
+    <Platform Solution="*|x86" Project="x86" />
+  </Project>
+  <Project Path="PhotoboothV.1.0Installer/PhotoboothV.1.0Installer.vdproj" Type="Installer">
+    <Build />
+  </Project>
+</Solution>

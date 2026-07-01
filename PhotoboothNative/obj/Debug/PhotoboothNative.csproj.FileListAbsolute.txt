@@ -1,0 +1,9 @@
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\bin\Debug\PhotoboothNative.exe.config
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\bin\Debug\PhotoboothNative.exe
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\bin\Debug\PhotoboothNative.pdb
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\obj\Debug\PhotoboothNative.csproj.AssemblyReference.cache
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\obj\Debug\PhotoboothNative.Properties.Resources.resources
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\obj\Debug\PhotoboothNative.csproj.GenerateResource.cache
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\obj\Debug\PhotoboothNative.csproj.CoreCompileInputs.cache
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\obj\Debug\PhotoboothNative.exe
+C:\Users\KRISNA\source\repos\PhotoboothNative\PhotoboothNative\obj\Debug\PhotoboothNative.pdb

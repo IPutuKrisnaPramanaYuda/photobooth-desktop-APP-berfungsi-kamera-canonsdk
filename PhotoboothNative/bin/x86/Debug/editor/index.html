@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photobooth Settings</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #0f172a; color: white; overflow: hidden; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="flex h-screen w-screen">
+
+    <div class="w-96 bg-slate-800 flex flex-col border-r border-slate-700 shadow-2xl z-20">
+        <div class="p-6 border-b border-slate-700">
+            <h1 class="text-2xl font-bold text-white tracking-wide">⚙️ PENGATURAN</h1>
+            <p class="text-xs text-slate-400">Native Bridge v2.1 (Fixed Sync)</p>
+        </div>
+
+        <div class="flex text-sm font-semibold cursor-pointer border-b border-slate-700">
+            <div onclick="switchTab('border')" id="tab-btn-border" class="flex-1 py-4 text-center bg-slate-900 text-sky-400 border-b-2 border-sky-400 transition">LAYOUT</div>
+            <div onclick="switchTab('ss')" id="tab-btn-ss" class="flex-1 py-4 text-center text-slate-400 hover:bg-slate-700 transition">GENERAL</div>
+        </div>
+
+        <div id="tab-border" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <div>
+                <label class="text-xs font-bold text-sky-400 uppercase">1. Upload & Pilih Frame</label>
+                <div class="flex gap-2 mt-2">
+                    <button onclick="handleUploadFrame()" class="bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded cursor-pointer border border-dashed border-slate-500 text-xs text-slate-300 transition">
+                        + Upload (.PNG)
+                    </button>
+                    <select id="frameSelect" onchange="loadCanvasFrame(this.value)" class="flex-1 bg-slate-900 border border-slate-700 text-white text-xs rounded px-2 focus:outline-none"></select>
+                </div>
+            </div>
+
+            <div>
+            <label class="text-xs font-bold text-sky-400 uppercase">2. Atur Slot Foto</label>
+            <div class="grid grid-cols-3 gap-2 mt-2"> 
+                <button onclick="setPose(1)" class="bg-slate-700 py-2 rounded font-bold hover:bg-sky-600 text-xs transition">1</button>
+                <button onclick="setPose(2)" class="bg-slate-700 py-2 rounded font-bold hover:bg-sky-600 text-xs transition">2</button>
+                <button onclick="setPose(3)" class="bg-slate-700 py-2 rounded font-bold hover:bg-sky-600 text-xs transition">3</button>
+                <button onclick="setPose(4)" class="bg-slate-700 py-2 rounded font-bold hover:bg-sky-600 text-xs transition">4</button>
+                <button onclick="setPose(5)" class="bg-slate-700 py-2 rounded font-bold hover:bg-sky-600 text-xs transition">5</button>
+                <button onclick="setPose(6)" class="bg-slate-700 py-2 rounded font-bold hover:bg-sky-600 text-xs transition">6</button>
+            </div>
+            <div class="flex items-center gap-2 mt-3">
+                    <input type="checkbox" id="lockRatio" checked class="w-4 h-4 rounded bg-slate-700 border-slate-500 text-sky-600 focus:ring-sky-500">
+                    <span class="text-xs text-slate-300">Kunci Rasio Foto (3:2 DSLR)</span>
+                </div>
+            </div>
+
+            <div>
+                <label class="text-xs font-bold text-sky-400 uppercase">3. Simpan Preset</label>
+                <input type="text" id="presetName" placeholder="Nama Preset (Contoh: Wisuda 2 Foto)" class="w-full mt-2 bg-slate-900 border border-slate-700 text-white text-sm rounded p-2 focus:outline-none border-l-4 border-l-green-500">
+                
+                <button onclick="savePresetToBridge()" class="w-full mt-4 bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded shadow-lg transition active:scale-95 text-sm flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-save"></i> SIMPAN & UPDATE CONFIG
+                </button>
+            </div>
+
+            <div class="border-t border-slate-700 pt-4">
+                <label class="text-xs font-bold text-slate-500 uppercase">Preset Tersimpan:</label>
+                <div id="presetList" class="mt-2 space-y-1 max-h-48 overflow-y-auto pr-1"></div>
+            </div>
+        </div>
+
+        <div id="tab-ss" class="hidden flex-1 p-6 space-y-6 overflow-y-auto">
+            <div>
+                <label class="text-xs font-bold text-sky-400 uppercase">Password & Font</label>
+                <input type="text" id="inpPassword" value="ADMIN123" class="w-full mt-1 bg-slate-900 border border-slate-700 text-white text-xs rounded p-2 mb-2" placeholder="Password Admin">
+                <select id="inpFont" class="w-full bg-slate-900 border border-slate-700 text-white text-xs rounded p-2">
+                    <option value="Segoe UI">Segoe UI</option>
+                    <option value="Montserrat">Montserrat</option>
+                    <option value="Poppins">Poppins</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="text-xs font-bold text-sky-400 uppercase">Durasi Foto (Countdown)</label>
+                <div class="mt-2 bg-slate-900 p-3 rounded border border-slate-700">
+                    <input type="range" id="rngCountdown" min="2" max="10" value="5" oninput="document.getElementById('lblCountdown').innerText = this.value + ' Detik'" class="w-full accent-green-500 cursor-pointer">
+                    <div class="flex justify-between items-center mt-1">
+                        <span class="text-[10px] text-slate-500">Cepat (2s)</span>
+                        <div class="text-green-400 font-bold text-sm" id="lblCountdown">5 Detik</div>
+                        <span class="text-[10px] text-slate-500">Lama (10s)</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="border-slate-700">
+
+            <div>
+                <label class="text-xs font-bold text-sky-400 uppercase">Screensaver</label>
+                <div class="flex items-center gap-2 mt-2 mb-2">
+                    <input type="checkbox" id="chkScreensaver" class="w-4 h-4 rounded bg-slate-700">
+                    <span class="text-xs text-slate-300">Aktifkan Screensaver</span>
+                </div>
+
+                <button onclick="handleUploadSS()" class="w-full bg-slate-700 hover:bg-slate-600 py-2 rounded text-xs text-slate-300 border border-dashed border-slate-500 mb-2">
+                    Upload Gambar SS
+                </button>
+                <input type="text" id="inpSSPath" readonly class="w-full bg-black text-slate-500 text-[10px] p-1 rounded mb-2 border border-slate-800">
+                
+                <label class="text-xs text-slate-400 mt-2 block">Timeout (Menit)</label>
+                <input type="range" id="rngTimeout" min="1" max="60" value="5" oninput="document.getElementById('lblTimeout').innerText = this.value + ' Menit'" class="w-full accent-sky-500">
+                <div class="text-right text-sky-400 text-xs font-bold" id="lblTimeout">5 Menit</div>
+            </div>
+            
+            <img id="ssPreview" class="w-full h-32 object-contain bg-black rounded border border-slate-700 mt-2">
+            
+            <button onclick="saveGlobalConfigOnly()" class="w-full bg-sky-600 hover:bg-sky-700 text-white font-bold py-3 rounded shadow-lg mt-8 text-sm transition active:scale-95">
+                SIMPAN SETTING GENERAL
+            </button>
+        </div>
+    </div>
+
+    <div class="flex-1 bg-slate-950 flex flex-col items-center justify-center p-8 relative overflow-hidden">
+        <div class="text-center mb-2 text-slate-500 text-xs absolute top-4 select-none">
+            Tekan <b class="text-white">Delete</b> untuk hapus slot | Geser kotak biru untuk ubah posisi
+            <div id="canvasSizeInfo" class="text-sky-500 font-bold mt-1">Canvas: -</div>
+        </div>
+        <div id="canvas-wrapper" class="relative shadow-2xl border-4 border-slate-800 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] transition-transform duration-300">
+            <canvas id="c"></canvas>
+        </div>
+    </div>
+
+    <script>
+        // --- VARIABLE GLOBAL ---
+        let canvas = new fabric.Canvas('c');
+        let bridge = null;
+        let bgScale = 1; 
+        
+        // Data Utama (Default)
+        let appConfig = {
+            AppPassword: "ADMIN123",
+            SelectedFont: "Segoe UI",
+            CountdownDuration: 5,
+            EnableScreensaver: false,
+            ScreensaverPath: "",
+            ScreensaverTimeout: 5,
+            Presets: [],
+            ActivePresetName: ""
+        };
+
+        // --- INIT ---
+        window.onload = async () => {
+            try { bridge = window.chrome.webview.hostObjects.bridge; } catch(e){ console.log("Bridge not found (Dev Mode)"); }
+
+            if(bridge) {
+                await refreshAssetList();
+                await loadAllConfig();
+            }
+
+            window.addEventListener('keydown', (e) => { 
+                if(e.key === 'Delete') deleteActiveObject(); 
+            });
+        };
+
+        function switchTab(tab) {
+            document.getElementById('tab-border').classList.add('hidden');
+            document.getElementById('tab-ss').classList.add('hidden');
+            document.getElementById('tab-btn-border').className = "flex-1 py-4 text-center text-slate-400 hover:bg-slate-700 transition";
+            document.getElementById('tab-btn-ss').className = "flex-1 py-4 text-center text-slate-400 hover:bg-slate-700 transition";
+
+            document.getElementById('tab-' + tab).classList.remove('hidden');
+            document.getElementById('tab-btn-' + tab).className = "flex-1 py-4 text-center bg-slate-900 text-sky-400 border-b-2 border-sky-400 transition";
+        }
+
+        // --- 1. CORE LOGIC: SINKRONISASI UI -> CONFIG (FIX BUG) ---
+        // Fungsi ini wajib dipanggil sebelum melakukan penyimpanan apapun!
+        function syncUItoConfig() {
+            // Ambil Password & Font
+            appConfig.AppPassword = document.getElementById('inpPassword').value;
+            appConfig.SelectedFont = document.getElementById('inpFont').value;
+            
+            // Ambil Countdown (PENTING!)
+            let cdVal = document.getElementById('rngCountdown').value;
+            appConfig.CountdownDuration = parseInt(cdVal);
+
+            // Ambil Screensaver
+            appConfig.EnableScreensaver = document.getElementById('chkScreensaver').checked;
+            appConfig.ScreensaverPath = document.getElementById('inpSSPath').value;
+            appConfig.ScreensaverTimeout = parseInt(document.getElementById('rngTimeout').value);
+        }
+
+        // --- 2. LOAD DATA ---
+        async function loadAllConfig() {
+            if(!bridge) return;
+            let json = await bridge.LoadConfig();
+            if(!json) return;
+
+            // Load data dari file ke memory
+            let loadedConfig = JSON.parse(json);
+            
+            // Merge dengan default agar tidak ada field hilang
+            appConfig = { ...appConfig, ...loadedConfig };
+            
+            // UI Update: General
+            document.getElementById('inpPassword').value = appConfig.AppPassword || "ADMIN123";
+            document.getElementById('inpFont').value = appConfig.SelectedFont || "Segoe UI";
+            
+            // UI Update: Countdown
+            let duration = appConfig.CountdownDuration || 5;
+            document.getElementById('rngCountdown').value = duration;
+            document.getElementById('lblCountdown').innerText = duration + " Detik";
+
+            // UI Update: Screensaver
+            document.getElementById('chkScreensaver').checked = appConfig.EnableScreensaver;
+            document.getElementById('inpSSPath').value = appConfig.ScreensaverPath || "";
+            document.getElementById('rngTimeout').value = appConfig.ScreensaverTimeout || 5;
+            document.getElementById('lblTimeout').innerText = (appConfig.ScreensaverTimeout||5) + " Menit";
+
+            if(appConfig.ScreensaverPath) {
+                let fname = appConfig.ScreensaverPath.split('\\').pop();
+                document.getElementById('ssPreview').src = "https://pb.assets/" + fname;
+            }
+
+            renderPresetList();
+        }
+
+        // --- 3. SAVE LOGIC (FIXED) ---
+
+        async function savePresetToBridge() {
+            // [FIX] Sinkronkan dulu settingan General/Countdown sebelum simpan Preset
+            // Supaya angka countdown tidak kereset ke default
+            syncUItoConfig();
+
+            let name = document.getElementById('presetName').value;
+            let frameFile = document.getElementById('frameSelect').value;
+
+            if(!name) return Swal.fire('Eits!', 'Isi nama preset dulu bos!', 'warning');
+            if(!frameFile) return Swal.fire('Waduh!', 'Pilih frame dulu!', 'warning');
+
+            let slotsData = [];
+            let objs = canvas.getObjects().filter(o => o.isSlot);
+            
+            objs.sort((a,b) => a.left - b.left);
+
+            objs.forEach(obj => {
+                let x = Math.round(obj.left / bgScale);
+                let y = Math.round(obj.top / bgScale);
+                let w = Math.round((obj.width * obj.scaleX) / bgScale);
+                let h = Math.round((obj.height * obj.scaleY) / bgScale);
+                slotsData.push({ X: x, Y: y, Width: w, Height: h, Angle: 0 });
+            });
+
+            if(slotsData.length === 0) return Swal.fire('Kosong?', 'Tambahkan slot foto dulu!', 'warning');
+
+            let newPreset = {
+                PresetName: name,
+                FramePath: "C:\\PB_ASSETS\\" + frameFile, 
+                SlotCount: slotsData.length,
+                Slots: slotsData
+            };
+
+            let idx = appConfig.Presets.findIndex(p => p.PresetName === name);
+            if(idx >= 0) appConfig.Presets[idx] = newPreset; 
+            else appConfig.Presets.push(newPreset); 
+            
+            appConfig.ActivePresetName = name;
+
+            await bridge.SaveConfig(JSON.stringify(appConfig, null, 2));
+            renderPresetList();
+            Swal.fire('Berhasil!', `Preset "${name}" tersimpan & aktif.`, 'success');
+        }
+
+        async function saveGlobalConfigOnly() {
+            // [FIX] Sinkronkan semua input UI ke variabel appConfig
+            syncUItoConfig();
+
+            if(bridge) {
+                // Preset list aman karena ada di variabel global appConfig
+                await bridge.SaveConfig(JSON.stringify(appConfig, null, 2));
+                Swal.fire('Sip!', 'Pengaturan General & Countdown disimpan.', 'success');
+            }
+        }
+
+        // --- 4. ASSETS & CANVAS ---
+        async function refreshAssetList() {
+            if(!bridge) return;
+            const jsonFiles = await bridge.GetAssetFiles(); 
+            const files = JSON.parse(jsonFiles);
+            let sel = document.getElementById('frameSelect');
+            let currentVal = sel.value;
+            sel.innerHTML = '<option value="">-- Pilih Frame --</option>';
+            files.forEach(f => {
+                let opt = document.createElement('option');
+                opt.value = f; opt.innerText = f;
+                sel.appendChild(opt);
+            });
+            if(currentVal && files.includes(currentVal)) sel.value = currentVal;
+        }
+
+       // --- GANTI FUNGSI INI ---
+        async function handleUploadFrame() {
+            if(!bridge) return;
+            
+            // Panggil fungsi UploadFrame yang baru (Otomatis Copy)
+            let path = await bridge.UploadFrame(); 
+            
+            if(path) {
+                await refreshAssetList();
+                let fileName = path.split('\\').pop();
+                document.getElementById('frameSelect').value = fileName;
+                loadCanvasFrame(fileName);
+            }
+        }
+
+        async function handleUploadSS() {
+            if(!bridge) return;
+            let path = await bridge.SelectFile("Image Files|*.png;*.jpg");
+            if(path) {
+                let fname = path.split('\\').pop();
+                document.getElementById('inpSSPath').value = path; 
+                document.getElementById('ssPreview').src = "https://pb.assets/" + fname; 
+            }
+        }
+
+        function loadCanvasFrame(filename) {
+            if(!filename) return;
+            let virtualUrl = "https://pb.assets/" + filename;
+            fabric.Image.fromURL(virtualUrl, function(img) {
+                if(!img) return;
+                let maxH = window.innerHeight - 100; 
+                let maxW = window.innerWidth - 450; 
+                let scale = Math.min(maxW / img.width, maxH / img.height);
+                bgScale = scale;
+                canvas.setWidth(img.width * scale);
+                canvas.setHeight(img.height * scale);
+                img.scale(scale);
+                canvas.setBackgroundImage(img, canvas.renderAll.bind(canvas));
+                document.getElementById('canvasSizeInfo').innerText = `Asli: ${img.width}x${img.height}px | Zoom: ${Math.round(scale*100)}%`;
+            }, { crossOrigin: 'anonymous' });
+        }
+
+        function setPose(count) {
+            let slots = canvas.getObjects().filter(o => o.isSlot);
+            slots.forEach(o => canvas.remove(o));
+            for(let i=0; i<count; i++) addSlot((50 + (i*30)), (50 + (i*30)), i+1);
+        }
+
+        function addSlot(left, top, index, w=200, h=133) {
+            let isLocked = document.getElementById('lockRatio').checked;
+            let rect = new fabric.Rect({ width: w, height: h, fill: 'rgba(56, 189, 248, 0.6)', stroke: '#fff', strokeWidth: 2, strokeDashArray: [5, 5], originX: 'left', originY: 'top', lockUniScaling: isLocked });
+            let text = new fabric.Text(String(index), { fontSize: 24, fill: 'white', fontWeight: 'bold', originX: 'center', originY: 'center', left: w/2, top: h/2 });
+            let group = new fabric.Group([rect, text], { left: left, top: top, cornerColor: '#38bdf8', cornerSize: 12, transparentCorners: false, isSlot: true });
+            group.on('scaling', function() { if(document.getElementById('lockRatio').checked) this.scaleY = this.scaleX; });
+            canvas.add(group); canvas.setActiveObject(group);
+        }
+
+        function deleteActiveObject() {
+            let active = canvas.getActiveObject();
+            if(active) canvas.remove(active);
+        }
+
+        function renderPresetList() {
+            let container = document.getElementById('presetList');
+            container.innerHTML = '';
+            if(!appConfig.Presets) appConfig.Presets = [];
+            appConfig.Presets.forEach(p => {
+                let div = document.createElement('div');
+                div.className = "flex justify-between items-center bg-slate-800 p-3 rounded border border-slate-700 text-xs hover:border-sky-500 cursor-pointer transition group";
+                let isActive = (p.PresetName === appConfig.ActivePresetName);
+                let activeClass = isActive ? "text-green-400" : "text-slate-300";
+                div.innerHTML = `<div class="flex flex-col"><span class="${activeClass} font-bold text-sm">${p.PresetName}</span><span class="text-slate-500">${p.SlotCount} Slot</span></div>`;
+                div.onclick = () => loadPresetToCanvas(p);
+                container.appendChild(div);
+            });
+        }
+
+        function loadPresetToCanvas(preset) {
+            document.getElementById('presetName').value = preset.PresetName;
+            let fname = preset.FramePath.split('\\').pop();
+            document.getElementById('frameSelect').value = fname;
+            loadCanvasFrame(fname);
+            // Delay dikit biar frame ke-load dulu baru slot
+            setTimeout(() => {
+                let slots = canvas.getObjects().filter(o => o.isSlot);
+                slots.forEach(o => canvas.remove(o));
+                preset.Slots.forEach((s, index) => {
+                    let x = s.X * bgScale; let y = s.Y * bgScale;
+                    let w = s.Width * bgScale; let h = s.Height * bgScale;
+                    addSlot(x, y, index+1, w, h);
+                });
+            }, 500);
+        }
+    </script>
+</body>
+</html>

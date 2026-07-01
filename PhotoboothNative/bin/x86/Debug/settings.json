@@ -1,0 +1,131 @@
+{
+  "AppPassword": "ADMIN1234",
+  "SelectedFont": "Segoe UI",
+  "OutputPath": "C:\\PB_RESULT",
+  "EnableScreensaver": true,
+  "ScreensaverPath": "C:\\PB_ASSETS\\Pendampingan Experrt Innovillage.png",
+  "ScreensaverTimeout": 1,
+  "Presets": [
+    {
+      "PresetName": "Utara & Navidya",
+      "FramePath": "C:\\PB_ASSETS\\Sadewa & Untari.png",
+      "SlotCount": 2,
+      "Slots": [
+        {
+          "X": 82,
+          "Y": 978,
+          "Width": 1360,
+          "Height": 909,
+          "Angle": 0
+        },
+        {
+          "X": 88,
+          "Y": 76,
+          "Width": 1337,
+          "Height": 893,
+          "Angle": 0
+        }
+      ]
+    },
+    {
+      "PresetName": "FRAME BARU TEST",
+      "FramePath": "C:\\PB_ASSETS\\FRAMEBARU.png",
+      "SlotCount": 2,
+      "Slots": [
+        {
+          "X": 70,
+          "Y": 978,
+          "Width": 1371,
+          "Height": 916,
+          "Angle": 0
+        },
+        {
+          "X": 85,
+          "Y": 76,
+          "Width": 1342,
+          "Height": 897,
+          "Angle": 0
+        }
+      ]
+    },
+    {
+      "PresetName": "TEST 2",
+      "FramePath": "C:\\PB_ASSETS\\frame_default.png",
+      "SlotCount": 2,
+      "Slots": [
+        {
+          "X": 85,
+          "Y": 79,
+          "Width": 1333,
+          "Height": 891,
+          "Angle": 0
+        },
+        {
+          "X": 85,
+          "Y": 984,
+          "Width": 1338,
+          "Height": 895,
+          "Angle": 0
+        }
+      ]
+    },
+    {
+      "PresetName": "ANJAY1",
+      "FramePath": "C:\\PB_ASSETS\\FRAMEBARU.png",
+      "SlotCount": 2,
+      "Slots": [
+        {
+          "X": 82,
+          "Y": 79,
+          "Width": 1340,
+          "Height": 896,
+          "Angle": 0
+        },
+        {
+          "X": 82,
+          "Y": 981,
+          "Width": 1338,
+          "Height": 895,
+          "Angle": 0
+        }
+      ]
+    },
+    {
+      "PresetName": "WIWIT 1",
+      "FramePath": "C:\\PB_ASSETS\\Sadewa & Untari.png",
+      "SlotCount": 2,
+      "Slots": [
+        {
+          "X": 79,
+          "Y": 79,
+          "Width": 1349,
+          "Height": 902,
+          "Angle": 0
+        },
+        {
+          "X": 85,
+          "Y": 975,
+          "Width": 1355,
+          "Height": 905,
+          "Angle": 0
+        }
+      ]
+    },
+    {
+      "PresetName": "Test Satu",
+      "FramePath": "C:\\PB_ASSETS\\frame_default.png",
+      "SlotCount": 1,
+      "Slots": [
+        {
+          "X": 85,
+          "Y": 482,
+          "Width": 1375,
+          "Height": 919,
+          "Angle": 0
+        }
+      ]
+    }
+  ],
+  "ActivePresetName": "Utara & Navidya",
+  "CountdownDuration": 10
+}
